@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تلخيص مجزوءة التخطيط - التربية والتعليم</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c5aa0;
+            --secondary-color: #3a7ca5;
+            --accent-color: #ff9800;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --text-color: #333;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --primary-color: #4a7fc4;
+            --secondary-color: #5a9bc8;
+            --light-color: #1a1a2e;
+            --dark-color: #f8f9fa;
+            --text-color: #e6e6e6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            transition: var(--transition);
+            padding-top: 80px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--secondary-color);
+            padding: 0.8rem 0;
+            position: sticky;
+            top: 70px;
+            z-index: 999;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            list-style: none;
+            gap: 10px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 5px 15px;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Main Content */
+        main {
+            padding: 30px 0;
+        }
+
+        .section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .dark-mode .section {
+            background-color: #16213e;
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: var(--accent-color);
+        }
+
+        .subsection {
+            margin-bottom: 20px;
+        }
+
+        .subsection-title {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .content-list {
+            padding-right: 20px;
+            margin-bottom: 15px;
+        }
+
+        .content-list li {
+            margin-bottom: 8px;
+        }
+
+        .highlight {
+            background-color: #fff9e6;
+            padding: 15px;
+            border-right: 4px solid var(--accent-color);
+            border-radius: var(--border-radius);
+            margin: 15px 0;
+        }
+
+        .dark-mode .highlight {
+            background-color: #2d3748;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+
+        table th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .dark-mode table tr:nth-child(even) {
+            background-color: #2d3748;
+        }
+
+        /* Buttons */
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .btn:hover {
+            background-color: #1e4070;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Search */
+        .search-container {
+            margin-bottom: 30px;
+        }
+
+        .search-box {
+            position: relative;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px;
+            padding-right: 50px;
+            border-radius: var(--border-radius);
+            border: 1px solid #ddd;
+            font-size: 1rem;
+            background-color: white;
+            color: var(--text-color);
+        }
+
+        .search-box button {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        .footer-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                gap: 5px;
+            }
+            
+            .nav-links a {
+                padding: 5px 10px;
+                font-size: 0.9rem;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+            
+            table {
+                font-size: 0.9rem;
+            }
+            
+            body {
+                padding-top: 120px;
+            }
+            
+            nav {
+                top: 110px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo h1 {
+                font-size: 1.2rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .nav-links {
+                font-size: 0.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-book-open"></i>
+                <h1>تلخيص مجزوءة التخطيط التربوي</h1>
+            </div>
+            <div class="controls">
+                <button id="darkModeToggle" class="btn">
+                    <i class="fas fa-moon"></i> وضع الليل
+                </button>
+                <button id="printBtn" class="btn btn-outline">
+                    <i class="fas fa-print"></i> طباعة
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="#section1" class="active">المداخل الناظمة</a></li>
+                <li><a href="#section2">المقاربة بالكفايات</a></li>
+                <li><a href="#section3">الخلفية النظرية</a></li>
+                <li><a href="#section4">البيداغوجيات</a></li>
+                <li><a href="#section5">البرنامج والمنهاج</a></li>
+                <li><a href="#section6">المعينات والوسائل</a></li>
+                <li><a href="#section7">التخطيط</a></li>
+                <li><a href="#section8">المضمون والمحتوى</a></li>
+                <li><a href="#section9">النقل الديداكيكي</a></li>
+                <li><a href="#section10">الوضعيات التعليمية</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Search -->
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="ابحث في النص...">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+
+        <!-- Sections -->
+        <section id="section1" class="section">
+            <h2 class="section-title"><i class="fas fa-door-open"></i> المقطع الأول: المداخل الناظمة للتعليم والتعلم</h2>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">1- منطلقات الاختبارات والتوجهات التربوية العامة:</h3>
+                <ul class="content-list">
+                    <li>العلاقة التفاعلية بين المدرسة والمجتمع (اعتبار المدرسة المغربية محركا أساسيا للتقدم الاجتماعي).</li>
+                    <li>وضع الأهداف والمرامي البعيدة المتعلقة ببناء شخصية المتعلم.</li>
+                    <li>استحضار خلاصات البحث التربوي الجديد في مراجعة مناهج التربية والتكوين.</li>
+                    <li>اعتماد مبدأ التنسيق والتكامل بين المواد في اختيار المضامين الخاصة بالمناهج التربوية.</li>
+                    <li>اعتبار المدرسة المغربية قضاء لترسيخ القيم وحقوق الإنسان والديمقراطية.</li>
+                </ul>
+            </div>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">2- مجالات ومداخل الاختبارات والتوجهات التربوية العامة:</h3>
+                <ul class="content-list">
+                    <li><strong>مجال القيم:</strong> إكساب المتعلم قيم العقيدة الإسلامية، الهوية الحضارية المغربية، قيم حقوق الإنسان، قيم المواطنة.</li>
+                    <li><strong>الغايات الكبرى:</strong> بناء المتعلم كمواطن متشبث بالثوابت الدينية والوطنية والمؤسساتية.</li>
+                    <li><strong>مجال التربية على الاختبار:</strong> تأهيل المتعلم بإكساب القدرة على التمييز واتخاذ القرار.</li>
+                </ul>
+            </div>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">مجال الكفايات:</h3>
+                <div class="highlight">
+                    <p><strong>كفايات للتصريف في القطاعات المنتجة:</strong> تستجيب لحاجات الاندماج في القطاعات المنتجة، للاستجابة لحاجات التنمية المجتمعية.</p>
+                    <p><strong>كفايات مرتبطة بتنمية الذات:</strong> تنمية شخصية المتعلم باعتباره غاية في ذاته.</p>
+                </div>
+                
+                <p>الكفايات الممتدة المستعرضة التي تشترك فيها المواد الدراسية:</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>كفايات تواصلية</th>
+                            <th>كفايات منهجية</th>
+                            <th>كفايات تكنولوجية</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>التمكن من اللغات، الحوار، أنواع الخطاب</td>
+                            <td>منهجية التفكير، العمل في الفصل وخارجه، تنظيم وقت المتعلم</td>
+                            <td>التصور والإبداع، التقنيات الخاصة بالتحليل والقياس باستخدام تكنولوجيا المعلومات</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="section2" class="section">
+            <h2 class="section-title"><i class="fas fa-chalkboard-teacher"></i> المقطع الثاني: المقاربة بالكفايات</h2>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">أولاً: المقاربة البيداغوجية:</h3>
+                <p>الإطار المرجعي الناظم لممارسات التدريس أنشطة التعلم والتقويم وفق غايات وأهداف محددة، وتهتم بالمناهج وطرائق التدريس والفتيات والوسائل والمحتويات وزمن التعلم.</p>
+            </div>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">ثانياً: رهانات المقاربة بالكفايات:</h3>
+                <ul class="content-list">
+                    <li>إعطاء معنى للتعلمات</li>
+                    <li>المتعلم مستقل مبادر</li>
+                    <li>التكامل بين المواد الدراسية</li>
+                    <li>نجاعة التعلمات</li>
+                    <li>مخرجات المنهاج</li>
+                    <li>وظيفية التعلمات</li>
+                </ul>
+            </div>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">ثالثاً: المفاهيم الأساسية المرتبطة بالكفايات:</h3>
+                <ul class="content-list">
+                    <li><strong>الكفاية:</strong> القدرة على تعبئة مجموعة من الموارد بهدف حل وضعية مشكلة تنتمي إلى فئة من الوضعيات.</li>
+                    <li><strong>المهارة:</strong> درجة الأداء المتفق، يتمكن المتعلم منها ومن أداء مهامها بإتقان متناسق وناجع.</li>
+                    <li><strong>الموارد:</strong> تتكون من معارف، مهارات، منهجيات، مواقف، قيم، اتجاهات وكل الوسائل المرتبطة بالوضعية وسياقها.</li>
+                    <li><strong>الاستعداد:</strong> قوة داخلية تجعل المتعلم قابلاً للاستجابة لأداء معين بناء على ما اكتسبه من معارف ومهارات.</li>
+                </ul>
+            </div>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">رابعاً: خصائص الكفاية:</h3>
+                <ul class="content-list">
+                    <li>الكفاية محلّية غير ثابتة: تنمو وتتطور بفعل التعلم.</li>
+                    <li>الكفاية تكسب عبر مسار دراسي طويل: تمر عبر وضعيتين (وضعية التعلم ووضعية التحويل).</li>
+                    <li>القابلية للتقديم: يمكن للكفاية أن تقوم عبر اختبار أو امتحان.</li>
+                    <li>النسبية والشمولية: بين المواد الدراسية بحيث يمكن للمواد أن تتشارك في كفايات.</li>
+                    <li>الارتباط بمحتوى دراسي: كل كفاية لا بد من مضمون أو محتوى دراسي يشتغل عليه.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="section3" class="section">
+            <h2 class="section-title"><i class="fas fa-brain"></i> المقطع الثالث: الخلفية النظرية للمقاربة بالكفايات</h2>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">على مستوى مجال علوم التربية:</h3>
+                <ul class="content-list">
+                    <li><strong>النظرية المعرفية:</strong> تهتم بالسياقات المعرفية الذاتية للمتعلم، وأهمية مصادر المعرفة، واستراتيجيات التعلم.</li>
+                    <li><strong>النظرية البنائية:</strong> تنظر إلى التعلم بكونه فعلاً نشيطاً، عبر سيرورة تعلم الطفل الذي يمر بصراع بين المكتسبات السابقة والتعلمات اللاحقة.</li>
+                    <li><strong>النظرية السوسيوبنائية:</strong> تعتبر المتعلم يبني معارفه داخل سياق اجتماعي قائم على التفاعل مع الجماعة والأقران.</li>
+                    <li><strong>النظرية الجشطالتية:</strong> تنظر إلى الظواهر في كليتها، لأن كل عنصر خارج البنية ليست له أية قيمة تذكر.</li>
+                </ul>
+            </div>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">على مستوى علم النفس:</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>نظرية الذكاءات المتعددة</th>
+                            <th>علم النفس الفارقي</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>تؤكد على وجود ذكاءات مختلفة (الموسيقى، الرياضي، اللغوي) لدى المتعلمين</td>
+                            <td>المتعلمون لا يتشابهون فيما بينهم، وبالتالي التعلم يستوجب اعتبار تلك الفوارق النفسية والاجتماعية</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="highlight">
+                <p><strong>استنتاج عام:</strong> المقاربة بالكفايات تتجاوز البيداغوجيات التقليدية المتمركزة حول المعرفة والمدرس إلى بيداغوجيات تحول مهمة المدرس من ملقن إلى موجه ومنشط.</p>
+            </div>
+        </section>
+
+        <section id="section4" class="section">
+            <h2 class="section-title"><i class="fas fa-tasks"></i> المقطع الرابع: البيداغوجيات المنضوية تحت لواء المقاربة بالكفايات</h2>
+            
+            <div class="subsection">
+                <ul class="content-list">
+                    <li><strong>البيداغوجيا الفارقية:</strong> تبني الأنشطة التعلمية وإيقاعاتها على أساس الفروق الفردية.</li>
+                    <li><strong>بيداغوجيا الخطأ:</strong> تنظر إلى الخطأ من وجهة إيجابية على أساس أنه سبيل للتعلم.</li>
+                    <li><strong>بيداغوجيا المشروع:</strong> تتبنى المشروع باعتباره استراتيجية التعليم والتعلم.</li>
+                    <li><strong>بيداغوجيا المشكلات:</strong> تركز حول المتعلم لاستنطاق مهاراته وممارهة وقدراته لرصد الترابطات الممكنة للمشكل.</li>
+                    <li><strong>بيداغوجيا التعاقد:</strong> تنظيم أساس التعاقد بين المتعلمين والمدرس من خلال تنظيم وضعيات التعلم.</li>
+                    <li><strong>بيداغوجيا الاندماج:</strong> تستهدف إقامة علاقات بين التعلمات بهدف التوصل إلى حل وضعيات مركبة.</li>
+                    <li><strong>بيداغوجيا اللعب:</strong> تستهدف التعلم بواسطة اللعب، لأن اللعب سيناريو بيداغوجي مبنى على بحث ودراسة.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="section5" class="section">
+            <h2 class="section-title"><i class="fas fa-book"></i> المقطع الخامس: البرنامج الدراسي والمنهاج الدراسي والكتاب المدرسي</h2>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">المنهاج الدراسي:</h3>
+                <p>مجاله أوسع من البرنامج التعليمي الذي يتضمنه، فهو يجمع بالإضافة إلى المحتويات (المضامين) المدرسة وتطورها حسب المستويات، وضعيات التعلم، طرق بيداغوجية، أنشطة تعلمية، وسائل ودعمات، أنماط وأنواع التقويم، أهداف تعلمية.</p>
+            </div>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">البرنامج الدراسي:</h3>
+                <ul class="content-list">
+                    <li>لائحة المواد المفروض تدريسها (إرشادات عامة).</li>
+                    <li>أجرأة المحتويات (تفصيل الدروس وتوصيف الأنشطة).</li>
+                    <li>جرد مفصل للموضوعات التي يتم دراستها في مادة ما أو في سنة دراسية كاملة.</li>
+                </ul>
+            </div>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">الكتاب المدرسي:</h3>
+                <p>هو وسيلة تعليمية، ينظم المواد ومحتوياتها (فهرس) ومنهجية التدريس (التعامل مع الوثائق وطرقها) هو وثيقة إجرائية ورقية، يعمل وينفذ ما يقترحه البرنامج.</p>
+            </div>
+            
+            <div class="highlight">
+                <p><strong>الفرق بين المنهاج والبرنامج:</strong> المنهاج يوافق الماكرو تربوي (الكبير والشامل) بينما البرنامج يوافق الميكروتريوي (الخاص والمحدود).</p>
+            </div>
+        </section>
+
+        <section id="section6" class="section">
+            <h2 class="section-title"><i class="fas fa-tools"></i> المقطع السادس: المعينات الديداكيكية والوسائل التعليمية</h2>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">الدعمات:</h3>
+                <p>هي جميع الوثائق والأسئلة المدرجة في كتاب مدرسي ضمن مادة معينة مثل: خرطة، مبيان، نصوص، جداول، صور، موارد رقمية، قصائد، خططات، كاريكاتورات، تساهم في تعزيز التعلمات ودعم المتعلمين.</p>
+            </div>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">الوسائل:</h3>
+                <p>تعني جميع الطرق والأدوات والأجهزة والتقنيات المستخدمة في نظام تعليمي معين لتحقيق أهداف تعلمية محددة، أمثلة: وسائل الإيضاح (data show)، وسائل بصرية (نقاذ)، سمعية (مكبرات صوت)، وسائط ديداكيكية (سبورة تفاعلية)، تكنولوجيا التعليم (أجهزة تكنولوجية).</p>
+            </div>
+        </section>
+
+        <section id="section7" class="section">
+            <h2 class="section-title"><i class="fas fa-calendar-alt"></i> المقطع السابع: التخطيط تعريفه، أنواعه</h2>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">تعريف التخطيط:</h3>
+                <p>التخطيط التربوي أو تخطيط التعلمات، هو عملية تسييق التنفيذ أو التدبير والتفكير مسبقا فيما يجب القيام به لتحقيق أهداف معينة. إنه مجموعة من الطرائق المسبقة والتصاميم المعدة سلفاً ينتجى إليها المدرس لتحقيق أهدافه.</p>
+            </div>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">أهميته:</h3>
+                <ul class="content-list">
+                    <li>يسهم في إعطاء معنى للتعلمات</li>
+                    <li>يحدد الأهداف المراد تحقيقها</li>
+                    <li>يضمن الاستثمار الأمثل للموارد</li>
+                    <li>يدير الوقت</li>
+                    <li>يقر الأمن النفسي للمتعلمين والمدرسين</li>
+                </ul>
+            </div>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">أنواع التخطيط:</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>التخطيط قصير المدى</th>
+                            <th>التخطيط متوسط المدى</th>
+                            <th>التخطيط بعيد المدى</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>يغطي فترة جد قصيرة (حصة أو أسبوع)</td>
+                            <td>تخطيط مرحلي يغطي مرحلة متوسطة (سنة أو فصل دراسي)</td>
+                            <td>تنظيم سنوي، وضع الخطوط الرئيسية لتنفيذ برنامج دراسي على مدى سنة دراسية</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="section8" class="section">
+            <h2 class="section-title"><i class="fas fa-file-alt"></i> المقطع الثامن: المضمون والمحتوى</h2>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">تعريف المضمون:</h3>
+                <p>محتوى تعليمي يرغب من المتعلم اكتسابه كنتيجة لفعل التعليم والتعلم يتضمن مواردا (المعارف والمهارات والاتجاهات والمواقف).</p>
+            </div>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">أنواع المضامين:</h3>
+                <ul class="content-list">
+                    <li><strong>مضامين ذات صيغة معرفية:</strong> معارف التخصص.</li>
+                    <li><strong>مضامين ذات صيغة منهجية مهارية:</strong> مهارات متنوعة.</li>
+                    <li><strong>مضامين ذات صيغة سوسيو عاطفية:</strong> الجانب الوجداني لدى المتعلمين مرتبطة بقيم، مواقف، اتجاهات.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="section9" class="section">
+            <h2 class="section-title"><i class="fas fa-exchange-alt"></i> المقطع التاسع: النقل الديداكيكي</h2>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">تعريفه:</h3>
+                <p>نشاط اختزالي وترجمي يهدف إلى تحويل المعرفة من مجالها العالم وفق إنتاجها الطبيعي إلى مجال تعليمي مدرسي أي تحويلها إلى معرفة قابلة للتدريس.</p>
+            </div>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">المتدخلون في النقل:</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>المصدر الأصلي للمعرفة</th>
+                            <th>دور النشر</th>
+                            <th>لجان التأليف</th>
+                            <th>المدرس</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>المعرفة العالمية وإنتاجها</td>
+                            <td>المعرفة بعد إزالة الشخصنة</td>
+                            <td>المعرفة المدرسية</td>
+                            <td>المعرفة المدرسة (شخصنة المعرفة من طرف المدرس)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">القواعد التنظيمية للنقل الديداكيكي:</h3>
+                <ul class="content-list">
+                    <li>البقظة الديداكيكية: تحلي المدرس بالموضوعية/فصل واضح بين المعرفة والمواقف الإيديولوجية.</li>
+                    <li>خاصية الصدق: الالتزام بالمقتضيات التي تفرضها المعرفة المدرسية بعيداً عن الذاتية.</li>
+                    <li>التقيد بالبرمجة التدريبية: توزيع الوحدات حسب الزمن المحدد.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="section10" class="section">
+            <h2 class="section-title"><i class="fas fa-chalkboard"></i> المقطع العاشر: الوضعيات التعليمية والأشغال</h2>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">تعريف الوضعية التعليمية التعلمية:</h3>
+                <p>تركيب من مفهومين: الوضعية (تعني الظروف والأشياء التي تقع في وقت ما أو مكان معين) وفعل التعليم والتعلم (فعل يستخدم الدلالة على العمليات البيداغوجية والديداكيكية التي يقوم بها المدرس والمتعلم).</p>
+            </div>
+            
+            <div class="subsection">
+                <h3 class="subsection-title">أنواع الوضعيات التعليمية التعلمية:</h3>
+                <ul class="content-list">
+                    <li><strong>الوضعية الاستكشافية:</strong> تهدف إلى إحداث خلخلة التوازن في مكتسبات المتعلمين القبلية وتمهيد لإرساء موارد جديدة.</li>
+                    <li><strong>الوضعية الديداكيكية (البناء):</strong> تستهدف تعلم موارد جديدة بغرض تحقيق أهداف التعلم (بناء التعلمات).</li>
+                    <li><strong>الوضعية المهيكلة:</strong> هيكلة الموارد المكتسبة وتثبيتها في وضعية منظمة (خلاصة، ملخص، خططة، عوارض).</li>
+                    <li><strong>الوضعية التقويمية:</strong> هي وضعيات توازي الدرس خلال مراحله (أنشطة تقويم تشخيصي، مرحلي، إجمالي).</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p><strong>من إنجاز وإعداد الأستاذ عبد الله أيت المودن</strong></p>
+            <p>مجزوءة التخطيط التربوي - ملخص شامل</p>
+            <div class="footer-info">
+                <div><i class="fas fa-calendar-alt"></i> مستند تعليمي</div>
+                <div><i class="fas fa-graduation-cap"></i> التربية والتعليم</div>
+                <div><i class="fas fa-language"></i> اللغة العربية</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // تفعيل وضع الليل/النهار
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        darkModeToggle.addEventListener('click', function() {
+            document.body.classList.toggle('dark-mode');
+            const icon = darkModeToggle.querySelector('i');
+            const text = darkModeToggle.querySelector('span') || darkModeToggle;
+            
+            if (document.body.classList.contains('dark-mode')) {
+                icon.className = 'fas fa-sun';
+                darkModeToggle.innerHTML = '<i class="fas fa-sun"></i> وضع النهار';
+            } else {
+                icon.className = 'fas fa-moon';
+                darkModeToggle.innerHTML = '<i class="fas fa-moon"></i> وضع الليل';
+            }
+        });
+
+        // تفعيل زر الطباعة
+        const printBtn = document.getElementById('printBtn');
+        printBtn.addEventListener('click', function() {
+            window.print();
+        });
+
+        // التنقل بين الأقسام
+        const navLinks = document.querySelectorAll('.nav-links a');
+        const sections = document.querySelectorAll('.section');
+        
+        // وظيفة تحديد القسم النشط
+        function setActiveSection() {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // استدعاء الوظيفة عند التمرير
+        window.addEventListener('scroll', setActiveSection);
+
+        // وظيفة البحث
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+        
+        searchBtn.addEventListener('click', performSearch);
+        searchInput.addEventListener('keyup', function(event) {
+            if (event.key === 'Enter') {
+                performSearch();
+            }
+        });
+
+        function performSearch() {
+            const searchTerm = searchInput.value.trim().toLowerCase();
+            if (searchTerm === '') return;
+            
+            sections.forEach(section => {
+                const sectionText = section.textContent.toLowerCase();
+                if (sectionText.includes(searchTerm)) {
+                    section.style.boxShadow = '0 0 0 3px var(--accent-color)';
+                    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    
+                    // إزالة التحديد بعد 5 ثواني
+                    setTimeout(() => {
+                        section.style.boxShadow = 'var(--box-shadow)';
+                    }, 5000);
+                } else {
+                    section.style.boxShadow = 'var(--box-shadow)';
+                }
+            });
+        }
+
+        // تفعيل التنقل السلس
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                if (targetSection) {
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // إضافة زر للعودة إلى الأعلى
+        const backToTopBtn = document.createElement('button');
+       
